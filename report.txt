@@ -1,0 +1,32 @@
+CSC 532 Machine Learning Final Project
+College Ranking
+
+Purpose and Data Preparation
+
+The goal of this project was to predict whether a college should be classified as elite. The colleges.csv dataset contained 777 colleges and 18 original variables. I created a qualitative response variable named Elite. A college was labeled “Yes” when more than 50 percent of its incoming students came from the top 10 percent of their high-school classes; otherwise, it was labeled “No.”
+
+The dataset contained 78 elite colleges and 699 non-elite colleges, so only about 10 percent of the observations belonged to the elite class. Because of this imbalance, I did not rely on accuracy alone. I also compared sensitivity, specificity, precision, recall, F1 score, and ROC AUC. The Top10perc variable was removed after Elite was created because leaving it in the predictors would give the models direct access to the rule used to define the response.
+
+I used caret to create a stratified 80/20 split with set.seed(123). The training set contained 623 colleges, including 63 elite and 560 non-elite colleges. The test set contained 154 colleges, including 15 elite and 139 non-elite colleges. Ten-fold cross-validation and ROC AUC were used during model training.
+
+Algorithms and Parameter Tuning
+
+The first algorithm was logistic regression. I selected it as a clear and interpretable baseline for a binary classification problem. Logistic regression does not have a caret tuning parameter, so caret evaluated the model with ten-fold cross-validation rather than searching a tuning grid.
+
+The second algorithm was a radial support vector machine (SVM), which had not been used in the previous homework assignments. I selected it because it can model nonlinear boundaries and works well with standardized numeric predictors. The predictors were centered and scaled. Caret automatically tested ten cost values while estimating sigma. The best model used sigma = 0.07525842 and C = 2. Its cross-validated ROC AUC was approximately 0.9905.
+
+Test-Set Results
+
+The logistic regression model had an accuracy of 0.9416, sensitivity of 0.5333, specificity of 0.9856, precision of 0.8000, F1 score of 0.6400, and ROC AUC of 0.9621. Its confusion matrix showed that it correctly identified 8 of the 15 elite colleges and 137 of the 139 non-elite colleges.
+
+The tuned radial SVM also had an accuracy of 0.9416. Its sensitivity was 0.4667, specificity was 0.9928, precision was 0.8750, F1 score was 0.6087, and ROC AUC was 0.9655. It correctly identified 7 elite colleges and 138 non-elite colleges. The SVM produced the highest specificity, precision, and individual-model ROC AUC, but logistic regression found one more elite college and had the higher F1 score.
+
+Ensemble Learning
+
+I used a soft-voting ensemble to combine the logistic regression and tuned SVM. The ensemble averaged the elite-class probabilities from both models. To avoid using the test set to choose a cutoff, I selected the ensemble threshold from the models’ out-of-fold cross-validation predictions using Youden’s index. The selected threshold was approximately 0.0528.
+
+The soft-voting ensemble had an accuracy of 0.9156, sensitivity of 0.8667, specificity of 0.9209, precision of 0.5417, F1 score of 0.6667, and ROC AUC of 0.9669. It correctly identified 13 of the 15 elite colleges, although it incorrectly labeled 11 non-elite colleges as elite. The ensemble therefore substantially improved sensitivity and produced the best F1 score and ROC AUC, but its higher number of false positives reduced accuracy, specificity, and precision.
+
+Conclusion
+
+The best model depends on the objective. If avoiding false elite classifications is most important, the tuned radial SVM is preferable because it had the highest specificity and precision. If identifying as many truly elite colleges as possible is more important, the soft-voting ensemble is the best choice because it detected 86.7 percent of elite colleges and had the highest F1 score and ROC AUC. Overall, the ensemble provided the best balance for the minority elite class, while the individual models were more conservative.

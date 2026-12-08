@@ -1,0 +1,37 @@
+CSC 532 Machine Learning
+Homework 3: Linear Regression and Decision Trees
+
+1. The Auto dataset contains 397 observations and 9 variables.
+
+2. Horsepower was converted from character data to numeric data. The missing values were replaced with the rounded mean horsepower value of 104.
+
+3. A multiple linear regression model was created with mpg as the response variable and cylinders, displacement, horsepower, weight, acceleration, year, and origin as predictors.
+
+4. At the 0.05 significance level, displacement, weight, year, and origin have statistically significant relationships with mpg. Cylinders, horsepower, and acceleration were not statistically significant.
+
+5. The coefficient for year is approximately 0.7624. Holding the other predictors constant, this suggests that a car from one model year later is expected to have about 0.76 more miles per gallon.
+
+6. The fitted regression equation is:
+
+mpg = -18.70 - 0.4454(cylinders) + 0.01892(displacement)
+      - 0.0009464(horsepower) - 0.006731(weight)
+      + 0.1176(acceleration) + 0.7624(year)
+      + 1.397(origin)
+
+7. For a car with 4 cylinders, displacement of 100, horsepower of 50, weight of 3000, acceleration of 15, year 75, and origin 1, the predicted mpg is approximately 21.08.
+
+8. A C5.0 decision tree was trained using a random sample of 300 observations, with the remaining 97 observations used for testing.
+
+9. The decision tree size is 27.
+
+10. The confusion matrix for the testing data is:
+
+             Predicted
+Actual       1   2   3
+1           61  2   1
+2           1   11  5
+3           2   3   11
+
+The testing error rate is 0.1443, or approximately 14.43%.
+
+11. For the specified car, the decision tree predicts origin 2.

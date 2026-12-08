@@ -1,0 +1,7 @@
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+*.Rproj
+final_model_comparison.csv
+.DS_Store
